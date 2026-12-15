@@ -504,7 +504,9 @@ describe('signCapabilityInvocation', function() {
             invocationSigner
           });
           shouldBeAnAuthorizedRequest(signed);
-          signed['capability-invocation'].should.include('zcap capability="');
+          // H4sI encodes the gzip magic bytes and DEFLATE method.
+          signed['capability-invocation'].should.match(
+            /^zcap capability="H4sI[A-Za-z0-9_-]+",action="read"$/);
           signed.digest.should.exist;
           signed.host = signed.host || new URL(TEST_URL).host;
           const {verified, error} = await verifyCapabilityInvocation({
